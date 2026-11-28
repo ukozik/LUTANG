@@ -463,6 +463,23 @@ nav {
     <button class="menu-item">🛡️ Help & Support</button>
     <button class="menu-item" onclick="logout()">🚪 Logout</button>
   </main>
+  <!-- MY PROFILE -->
+<main id="profile" class="page">
+  <button type="button"
+    onclick="showTab('more', document.querySelector('#more .menu-item'))">
+    ← Back to More
+  </button>
+
+  <header>
+    <h2>👤 My Profile</h2>
+  </header>
+
+  <section class="profile-section">
+    <div id="profileName">Loading profile...</div>
+    <p id="profileGender"></p>
+    <p id="profileEmail"></p>
+  </section>
+</main>
     <!-- FAVORITES -->
 <main id="favorites" class="page">
   <button type="button" onclick="showTab('more', document.querySelector('#more .menu-item'))">
