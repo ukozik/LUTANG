@@ -516,9 +516,9 @@ nav {
        src="https://placehold.co/120x120"
        alt="Profile Picture"
        style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 15px;">
-
-  <input type="file" id="profilePictureInput" accept="image/*" hidden>
-
+  
+<input type="file" id="profilePictureInput" accept="image/*" hidden onchange="uploadProfilePicture(event)">
+  
   <button type="button" onclick="document.getElementById('profilePictureInput').click()">
     Edit Profile Picture
   </button>
