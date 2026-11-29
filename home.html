@@ -779,6 +779,82 @@ async function loadProfile() {
     picture.src = profile.avatar_url;
   }
 }
+    async function editProfile() {
+  const usernameElement = document.getElementById("profileUsername");
+  const currentUsername = usernameElement.textContent.replace("@", "");
+
+  const newUsername = prompt("Enter your username:", currentUsername);
+
+  if (newUsername === null) return;
+
+  const username = newUsername.trim().replace(/^@/, "");
+
+  if (!username) {
+    alert("Username cannot be empty.");
+    return;
+  }
+
+  const { data: userData, error: userError } = await db.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const { data, error } = await db
+    .from("profiles")
+    .update({ username: username })
+    .eq("id", userData.user.id)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    alert("Update error: " + error.message);
+    return;
+  }
+
+  if (!data) {
+    alert("Profile record not found.");
+    return;
+  }
+
+  usernameElement.textContent = "@" + username;
+  alert("Username updated!");
+}
+
+async function editBio() {
+  const bioElement = document.getElementById("profileBio");
+  const newBio = prompt("Write your bio:", bioElement.textContent === "No bio yet." ? "" : bioElement.textContent);
+
+  if (newBio === null) return;
+
+  const { data: userData, error: userError } = await db.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const { data, error } = await db
+    .from("profiles")
+    .update({ bio: newBio.trim() })
+    .eq("id", userData.user.id)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    alert("Update error: " + error.message);
+    return;
+  }
+
+  if (!data) {
+    alert("Profile record not found.");
+    return;
+  }
+
+  bioElement.textContent = newBio.trim() || "No bio yet.";
+  alert("Bio updated!");
+}
     function showComments() {
       alert("Comments feature is coming soon!");
     }
