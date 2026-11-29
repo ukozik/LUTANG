@@ -1032,6 +1032,70 @@ async function uploadProfileVideo() {
   }
 }
 
+async function loadMyVideos() {
+  const container = document.getElementById("myVideos");
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading your videos...</p>";
+
+  try {
+    const { data: userData, error: userError } =
+      await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Mag-login muna.");
+    }
+
+    const { data: videos, error } = await db
+      .from("videos")
+      .select("id, user_id, video_path, caption, created_at")
+      .eq("user_id", userData.user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!videos || videos.length === 0) {
+      container.innerHTML = "<p>Wala ka pang uploaded videos.</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    for (const video of videos) {
+      const { data, error: urlError } = await db.storage
+        .from("lutang-videos")
+        .createSignedUrl(video.video_path, 3600);
+
+      if (urlError) {
+        console.error("Video URL error:", urlError);
+        continue;
+      }
+
+      const card = document.createElement("section");
+      card.className = "video-card";
+
+      const player = document.createElement("video");
+      player.src = data.signedUrl;
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.style.width = "100%";
+
+      const caption = document.createElement("p");
+      caption.className = "caption";
+      caption.textContent = video.caption || "";
+
+      card.appendChild(player);
+      card.appendChild(caption);
+      container.appendChild(card);
+    }
+
+  } catch (error) {
+    container.innerHTML =
+      "<p>Hindi ma-load ang videos: " + error.message + "</p>";
+  }
+    }
+    
     function showComments() {
       alert("Comments feature is coming soon!");
     }
