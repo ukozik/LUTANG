@@ -656,7 +656,31 @@ document.getElementById("galleryButton").addEventListener("click", () => {
 
   localStorage.setItem("lutangFavorites", JSON.stringify(favorites));
 }
+async function loadProfile() {
+  const name = document.getElementById("profileName");
+  const gender = document.getElementById("profileGender");
+  const email = document.getElementById("profileEmail");
 
+  name.textContent = "Loading profile...";
+
+  const { data, error } = await db.auth.getUser();
+
+  if (error || !data.user) {
+    name.textContent = "Hindi ma-load ang profile.";
+    return;
+  }
+
+  const user = data.user;
+
+  name.textContent =
+    user.user_metadata?.full_name || "No name";
+
+  gender.textContent =
+    "Gender: " + (user.user_metadata?.gender || "Not provided");
+
+  email.textContent =
+    "Email: " + (user.email || "Not available");
+    }
     function showComments() {
       alert("Comments feature is coming soon!");
     }
