@@ -560,7 +560,31 @@ nav {
     <p id="profileEmail"></p>
     <p id="profileJoined"></p>
   </div>
+<section class="profile-section">
+  <h3>🎬 My Videos</h3>
 
+  <input
+    type="file"
+    id="profileVideoFile"
+    accept="video/*"
+  >
+
+  <textarea
+    id="profileVideoCaption"
+    placeholder="Write a caption..."
+    rows="3"
+  ></textarea>
+
+  <button type="button" onclick="uploadProfileVideo()">
+    Upload Video
+  </button>
+
+  <p id="profileUploadStatus"></p>
+
+  <div id="myVideos">
+    <p>Loading your videos...</p>
+  </div>
+  
 </section>
 </main>
     <!-- FAVORITES -->
