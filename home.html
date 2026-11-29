@@ -894,11 +894,13 @@ async function editBio() {
 
   const avatarUrl = urlData.publicUrl;
 
-  const { error: updateError } = await db
+    const { data: updatedProfile, error: updateError } = await db
     .from("profiles")
     .update({ avatar_url: avatarUrl })
-    .eq("id", user.id);
-
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
+     
   if (updateError) {
     alert("Profile update error: " + updateError.message);
     return;
