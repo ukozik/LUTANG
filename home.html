@@ -905,7 +905,10 @@ async function editBio() {
     alert("Profile update error: " + updateError.message);
     return;
   }
-
+  if (!updatedProfile) {
+    alert("Profile record not found or not updated.");
+    return;
+  }
   document.getElementById("profilePicture").src = avatarUrl;
   alert("Profile picture updated!");
   event.target.value = "";
