@@ -763,6 +763,18 @@ async function loadProfile() {
   }
 
   const user = userData.user;
+  const { count: followers } = await db
+  .from("follows")
+  .select("*", { count: "exact", head: true })
+  .eq("following_id", user.id);
+
+const { count: following } = await db
+  .from("follows")
+  .select("*", { count: "exact", head: true })
+  .eq("follower_id", user.id);
+
+document.getElementById("followersCount").textContent = followers ?? 0;
+document.getElementById("followingCount").textContent = following ?? 0;
 
   const { data: profile, error } = await db
     .from("profiles")
