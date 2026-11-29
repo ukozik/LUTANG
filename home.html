@@ -727,29 +727,58 @@ document.getElementById("galleryButton").addEventListener("click", () => {
 }
 async function loadProfile() {
   const name = document.getElementById("profileName");
+  const username = document.getElementById("profileUsername");
+  const bio = document.getElementById("profileBio");
   const gender = document.getElementById("profileGender");
   const email = document.getElementById("profileEmail");
+  const joined = document.getElementById("profileJoined");
+  const picture = document.getElementById("profilePicture");
 
   name.textContent = "Loading profile...";
 
-  const { data, error } = await db.auth.getUser();
+  const { data: userData, error: userError } =
+    await db.auth.getUser();
 
-  if (error || !data.user) {
+  if (userError || !userData.user) {
     name.textContent = "Hindi ma-load ang profile.";
     return;
   }
 
-  const user = data.user;
+  const user = userData.user;
+
+  const { data: profile, error } = await db
+    .from("profiles")
+    .select("full_name, gender, username, bio, avatar_url, created_at")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    name.textContent = "Profile loading error: " + error.message;
+    return;
+  }
 
   name.textContent =
-    user.user_metadata?.full_name || "No name";
+    profile?.full_name || user.user_metadata?.full_name || "No name";
+
+  username.textContent =
+    profile?.username ? "@" + profile.username : "@username";
+
+  bio.textContent = profile?.bio || "No bio yet.";
 
   gender.textContent =
-    "Gender: " + (user.user_metadata?.gender || "Not provided");
+    "Gender: " + (profile?.gender || user.user_metadata?.gender || "Not provided");
 
-  email.textContent =
-    "Email: " + (user.email || "Not available");
-    }
+  email.textContent = "Email: " + (user.email || "Not available");
+
+  joined.textContent = "Joined: " +
+    (profile?.created_at
+      ? new Date(profile.created_at).toLocaleDateString()
+      : "Not available");
+
+  if (profile?.avatar_url) {
+    picture.src = profile.avatar_url;
+  }
+}
     function showComments() {
       alert("Comments feature is coming soon!");
     }
