@@ -968,6 +968,70 @@ async function editBio() {
   alert("Profile picture updated!");
   event.target.value = "";
 } 
+    
+async function uploadProfileVideo() {
+  const fileInput = document.getElementById("profileVideoFile");
+  const captionInput = document.getElementById("profileVideoCaption");
+  const status = document.getElementById("profileUploadStatus");
+  const file = fileInput.files[0];
+  const caption = captionInput.value.trim();
+
+  if (!file) {
+    status.textContent = "Pumili muna ng video.";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    status.textContent = "Video file lang ang puwede.";
+    return;
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    status.textContent = "Maximum video size ay 50 MB.";
+    return;
+  }
+
+  status.textContent = "Uploading video...";
+
+  try {
+    const { data: userData, error: userError } =
+      await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Mag-login muna bago mag-upload.");
+    }
+
+    const user = userData.user;
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = `${user.id}/${Date.now()}-${safeName}`;
+
+    const { error: uploadError } = await db.storage
+      .from("lutang-videos")
+      .upload(filePath, file, { upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await db
+      .from("videos")
+      .insert({
+        user_id: user.id,
+        video_path: filePath,
+        caption: caption
+      });
+
+    if (insertError) throw insertError;
+
+    status.textContent = "Video uploaded successfully!";
+    fileInput.value = "";
+    captionInput.value = "";
+
+    await loadMyVideos();
+
+  } catch (error) {
+    status.textContent = "Upload failed: " + error.message;
+  }
+}
+
     function showComments() {
       alert("Comments feature is coming soon!");
     }
