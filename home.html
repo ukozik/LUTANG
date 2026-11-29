@@ -855,6 +855,59 @@ async function editBio() {
   bioElement.textContent = newBio.trim() || "No bio yet.";
   alert("Bio updated!");
 }
+   async function uploadProfilePicture(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Maximum image size is 5 MB.");
+    return;
+  }
+
+  const { data: userData, error: userError } = await db.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const user = userData.user;
+  const filePath = `${user.id}/${Date.now()}-${file.name}`;
+
+  const { error: uploadError } = await db.storage
+    .from("profile-photos")
+    .upload(filePath, file);
+
+  if (uploadError) {
+    alert("Upload error: " + uploadError.message);
+    return;
+  }
+
+  const { data: urlData } = db.storage
+    .from("profile-photos")
+    .getPublicUrl(filePath);
+
+  const avatarUrl = urlData.publicUrl;
+
+  const { error: updateError } = await db
+    .from("profiles")
+    .update({ avatar_url: avatarUrl })
+    .eq("id", user.id);
+
+  if (updateError) {
+    alert("Profile update error: " + updateError.message);
+    return;
+  }
+
+  document.getElementById("profilePicture").src = avatarUrl;
+  alert("Profile picture updated!");
+  event.target.value = "";
+} 
     function showComments() {
       alert("Comments feature is coming soon!");
     }
