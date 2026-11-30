@@ -1549,6 +1549,58 @@ async function openChat(user) {
 
   showTab("chatWindow", null);
     }
+    async function loadChatMessages() {
+  const container = document.getElementById("chatMessages");
+
+  if (!activeConversationId) return;
+
+  container.textContent = "Loading messages...";
+
+  const { data, error } = await db
+    .from("messages")
+    .select("id, sender_id, body, created_at")
+    .eq("conversation_id", activeConversationId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    container.textContent = "Hindi ma-load ang messages: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Wala pang messages. Simulan ang usapan!";
+    return;
+  }
+
+  const { data: userData } = await db.auth.getUser();
+  const myId = userData.user.id;
+
+  data.forEach(message => {
+    const bubble = document.createElement("p");
+    bubble.textContent = message.body;
+    bubble.style.padding = "10px";
+    bubble.style.margin = "8px";
+    bubble.style.borderRadius = "12px";
+    bubble.style.maxWidth = "80%";
+    bubble.style.overflowWrap = "anywhere";
+
+    if (message.sender_id === myId) {
+      bubble.style.background = "#176b35";
+      bubble.style.color = "white";
+      bubble.style.marginLeft = "auto";
+    } else {
+      bubble.style.background = "#333";
+      bubble.style.color = "white";
+      bubble.style.marginRight = "auto";
+    }
+
+    container.appendChild(bubble);
+  });
+
+  container.scrollTop = container.scrollHeight;
+    }
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
