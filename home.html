@@ -618,6 +618,40 @@ nav {
     </div>
   </section>
 </main>
+  <!-- CHAT WINDOW -->
+<main id="chatWindow" class="page">
+  <button type="button" onclick="showTab('messages', null)">
+    ← Back to Messages
+  </button>
+
+  <header class="chat-header">
+    <img id="chatAvatar"
+         src="https://placehold.co/50x50"
+         alt="Profile"
+         width="45"
+         height="45">
+
+    <div>
+      <h2 id="chatName">Chat</h2>
+      <p id="chatUsername">@username</p>
+    </div>
+  </header>
+
+  <section id="chatMessages">
+    <p>Wala pang messages.</p>
+  </section>
+
+  <form id="chatForm">
+    <input
+      type="text"
+      id="chatMessageInput"
+      placeholder="Write a message..."
+      maxlength="2000"
+      required
+    >
+    <button type="submit">Send</button>
+  </form>
+</main>
     <!-- FAVORITES -->
 <main id="favorites" class="page">
   <button type="button" onclick="showTab('more', document.querySelector('#more .menu-item'))">
