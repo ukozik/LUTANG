@@ -1427,7 +1427,65 @@ if (discoverSearch) {
     loadDiscoverFeed(this.value);
   });
 }
+async function searchLutangUsers() {
+  const input = document.getElementById("userSearchInput");
+  const results = document.getElementById("userSearchResults");
 
+  if (!input || !results) return;
+
+  const query = input.value.trim();
+
+  if (query.length < 2) {
+    results.innerHTML = "<p>Mag-type ng kahit 2 characters para mag-search.</p>";
+    return;
+  }
+
+  results.textContent = "Searching users...";
+
+  const { data, error } = await db.rpc("search_lutang_users", {
+    p_query: query
+  });
+
+  if (error) {
+    results.textContent = "Search error: " + error.message;
+    return;
+  }
+
+  results.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    results.textContent = "Walang nahanap na user.";
+    return;
+  }
+
+  data.forEach(user => {
+    const item = document.createElement("div");
+    item.className = "user-result";
+
+    const avatar = document.createElement("img");
+    avatar.src = user.avatar_url || "https://placehold.co/50x50";
+    avatar.alt = "Profile";
+    avatar.style.width = "45px";
+    avatar.style.height = "45px";
+    avatar.style.borderRadius = "50%";
+    avatar.style.objectFit = "cover";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = user.full_name || "LUTANG User";
+
+    const username = document.createElement("p");
+    username.textContent = "@" + user.username;
+
+    info.appendChild(name);
+    info.appendChild(username);
+
+    item.appendChild(avatar);
+    item.appendChild(info);
+    results.appendChild(item);
+  });
+}
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
