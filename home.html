@@ -1494,8 +1494,11 @@ async function searchLutangUsers() {
 
   data.forEach(user => {
     const item = document.createElement("div");
+    
     item.className = "user-result";
-
+item.style.cursor = "pointer";
+item.onclick = () => openChat(user);
+    
     const avatar = document.createElement("img");
     avatar.src = user.avatar_url || "https://placehold.co/50x50";
     avatar.alt = "Profile";
