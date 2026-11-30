@@ -595,11 +595,40 @@ nav {
 
 </main>
 
-  <!-- ACTIVITY -->
-  <main id="activity" class="page simple-page">
-    <h2>Activity</h2>
-    <p>Your notifications and updates will appear here.</p>
-  </main>
+ 
+<!-- ARCADE -->
+<main id="activity" class="page simple-page">
+  <header class="arcade-header">
+    <h2>🕹️ LUTANG ARCADE</h2>
+    <p>PLAY • CHILL • HAVE FUN</p>
+  </header>
+
+  <section class="arcade-games">
+    <button class="game-card" onclick="openGame('tictactoe')">
+      <span>⭕</span>
+      <strong>Tic Tac Toe</strong>
+      <small>Play against a friend</small>
+    </button>
+
+    <button class="game-card" onclick="openGame('memory')">
+      <span>🧠</span>
+      <strong>Memory Match</strong>
+      <small>Find matching pairs</small>
+    </button>
+
+    <button class="game-card" onclick="openGame('snake')">
+      <span>🐍</span>
+      <strong>Snake Game</strong>
+      <small>Beat your high score</small>
+    </button>
+
+    <button class="game-card" onclick="openGame('puzzle')">
+      <span>🧩</span>
+      <strong>Number Puzzle</strong>
+      <small>Test your logic</small>
+    </button>
+  </section>
+</main>
 
   <!-- MORE -->
   <main id="more" class="page">
