@@ -1470,7 +1470,7 @@ async function searchLutangUsers() {
   const query = input.value.trim();
 
   if (query.length < 2) {
-    results.innerHTML = "<p>Mag-type ng kahit 2 characters para mag-search.</p>";
+    chatMessages.innerHTML = "<p>Opening private chat...</p>";
     return;
   }
 
@@ -1500,7 +1500,7 @@ item.style.cursor = "pointer";
 item.onclick = () => openChat(user);
     
     const avatar = document.createElement("img");
-    avatar.src = user.avatar_url || "https://placehold.co/50x50";
+    chatAvatar.src = user.avatar_url || "https://placehold.co/50x50";
     avatar.alt = "Profile";
     avatar.style.width = "45px";
     avatar.style.height = "45px";
