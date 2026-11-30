@@ -1597,23 +1597,28 @@ async function openChat(user) {
   const chatMessages = document.getElementById("chatMessages");
 
   chatName.textContent = user.full_name || "LUTANG User";
-  chatUsername.textContent = "@" + user.username;
+  chatUsername.textContent = "@" + (user.username || "user");
   chatAvatar.src = user.avatar_url || "https://placehold.co/50x50";
-  chatMessages.innerHTML = "<p>Opening private chat...</p>";
+  chatMessages.textContent = "Opening private chat...";
 
-  const { data, error } = await db.rpc("start_conversation", {
-    p_other_user: user.user_id
-  });
+  if (user.conversation_id) {
+    activeConversationId = user.conversation_id;
+  } else {
+    const { data, error } = await db.rpc("start_conversation", {
+      p_other_user: user.user_id
+    });
 
-  if (error) {
-    chatMessages.textContent = "Chat error: " + error.message;
-    return;
+    if (error) {
+      chatMessages.textContent = "Chat error: " + error.message;
+      return;
+    }
+
+    activeConversationId = data;
   }
 
-  activeConversationId = data;
-
   showTab("chatWindow", null);
-    }
+  await loadChatMessages();
+}
     async function loadChatMessages() {
   const container = document.getElementById("chatMessages");
 
