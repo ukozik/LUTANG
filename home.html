@@ -514,6 +514,96 @@ nav {
   border-color: #ffd700;
   background: #333333;
 }
+    
+/* LUTANG ARCADE DESIGN */
+#activity {
+  background: #080808;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.arcade-header {
+  text-align: center;
+  padding: 25px 10px;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #151515, #252525);
+  border: 1px solid #333;
+  border-radius: 18px;
+}
+
+.arcade-header h2 {
+  color: #ffd700;
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0 0 10px;
+  text-shadow: 0 0 12px #ffd70055;
+}
+
+.arcade-header p {
+  color: #ddd;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.arcade-games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  min-width: 0;
+  min-height: 165px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(145deg, #242424, #111);
+  border: 1px solid #444;
+  border-radius: 18px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.game-card:active {
+  transform: scale(0.96);
+}
+
+.game-card:nth-child(1) {
+  border-color: #e53935;
+}
+
+.game-card:nth-child(2) {
+  border-color: #ffd700;
+}
+
+.game-card:nth-child(3) {
+  border-color: #22c55e;
+}
+
+.game-card:nth-child(4) {
+  border-color: #2196f3;
+}
+
+.game-card span {
+  font-size: 42px;
+}
+
+.game-card strong {
+  font-size: 16px;
+  color: #fff;
+}
+
+.game-card small {
+  color: #aaa;
+  font-size: 11px;
+  text-align: center;
+    }  
   </style>
 </head>
 
@@ -821,7 +911,7 @@ nav {
     </button>
 
     <button onclick="showTab('activity', this)">
-      <span>♡</span>Activity
+      <span>♡</span>Arcade 
     </button>
 
     <button onclick="showTab('more', this)">
