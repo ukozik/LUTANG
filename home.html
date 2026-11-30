@@ -1608,6 +1608,8 @@ function stopChatRefresh() {
 }
 
 async function openChat(user) {
+  stopChatRefresh();
+
   const chatName = document.getElementById("chatName");
   const chatUsername = document.getElementById("chatUsername");
   const chatAvatar = document.getElementById("chatAvatar");
