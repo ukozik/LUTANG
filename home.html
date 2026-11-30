@@ -718,6 +718,37 @@ nav {
       <small>Test your logic</small>
     </button>
   </section>
+  
+<!-- TIC TAC TOE GAME -->
+<section id="tictactoeGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>⭕ TIC TAC TOE</h2>
+  <p>YOU (X) VS COMPUTER (O)</p>
+
+  <div class="tic-scoreboard">
+    <div>Wins <strong id="ticWins">0</strong></div>
+    <div>Draws <strong id="ticDraws">0</strong></div>
+    <div>Losses <strong id="ticLosses">0</strong></div>
+  </div>
+
+  <h3 id="ticStatus">Your turn! Choose a box.</h3>
+
+  <div id="ticBoard" class="tic-board">
+    <button onclick="ticMove(0)"></button>
+    <button onclick="ticMove(1)"></button>
+    <button onclick="ticMove(2)"></button>
+    <button onclick="ticMove(3)"></button>
+    <button onclick="ticMove(4)"></button>
+    <button onclick="ticMove(5)"></button>
+    <button onclick="ticMove(6)"></button>
+    <button onclick="ticMove(7)"></button>
+    <button onclick="ticMove(8)"></button>
+  </div>
+
+  <button type="button" onclick="ticRestart()">🔄 Play Again</button>
+</section>
+
 </main>
 
   <!-- MORE -->
