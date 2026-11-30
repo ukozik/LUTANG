@@ -832,6 +832,25 @@ nav {
   </div>
 
   <button type="button" onclick="ticRestart()">🔄 Play Again</button>
+  
+<!-- MEMORY MATCH GAME -->
+<section id="memoryGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>🧠 MEMORY MATCH</h2>
+  <p>Hanapin ang magkaparehong cards!</p>
+
+  <div class="tic-scoreboard">
+    <div>Moves <strong id="memoryMoves">0</strong></div>
+    <div>Pairs <strong id="memoryPairs">0</strong></div>
+    <div>Best <strong id="memoryBest">0</strong></div>
+  </div>
+
+  <div id="memoryBoard" class="memory-board"></div>
+
+  <h3 id="memoryStatus">Pili ka ng dalawang cards!</h3>
+
+  <button type="button" onclick="startMemoryGame()">🔄 New Game</button>
 </section>
 
 </main>
