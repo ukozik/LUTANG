@@ -1604,11 +1604,12 @@ function stopChatRefresh() {
     item.appendChild(info);
 
     item.onclick = () => openChat({
-      user_id: chat.other_user_id,
-      username: chat.username,
-      full_name: chat.full_name,
-      avatar_url: chat.avatar_url
-    });
+  user_id: chat.other_user_id,
+  username: chat.username,
+  full_name: chat.full_name,
+  avatar_url: chat.avatar_url,
+  conversation_id: chat.conversation_id
+});
 
     container.appendChild(item);
   });
