@@ -1646,12 +1646,11 @@ async function openChat(user) {
   showTab("chatWindow", null);
   await loadChatMessages();
 }
-    async function loadChatMessages() {
+    
+async function loadChatMessages() {
   const container = document.getElementById("chatMessages");
 
-  if (!activeConversationId) return;
-
-  container.textContent = "Loading messages...";
+  if (!activeConversationId || !container) return;
 
   const { data, error } = await db
     .from("messages")
@@ -1660,22 +1659,32 @@ async function openChat(user) {
     .order("created_at", { ascending: true });
 
   if (error) {
-    container.textContent = "Hindi ma-load ang messages: " + error.message;
-    return;
-  }
-
-  container.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    container.textContent = "Wala pang messages. Simulan ang usapan!";
+    console.error("Message loading error:", error.message);
     return;
   }
 
   const { data: userData } = await db.auth.getUser();
+  if (!userData.user) return;
+
   const myId = userData.user.id;
 
+  if (!data || data.length === 0) {
+    if (!container.querySelector("[data-message-id]")) {
+      container.textContent = "Wala pang messages. Simulan ang usapan!";
+    }
+    return;
+  }
+
+  const wasAtBottom =
+    container.scrollHeight - container.scrollTop - container.clientHeight < 80;
+
   data.forEach(message => {
+    if (container.querySelector(`[data-message-id="${message.id}"]`)) {
+      return;
+    }
+
     const bubble = document.createElement("p");
+    bubble.dataset.messageId = message.id;
     bubble.textContent = message.body;
     bubble.style.padding = "10px";
     bubble.style.margin = "8px";
@@ -1696,8 +1705,11 @@ async function openChat(user) {
     container.appendChild(bubble);
   });
 
-  container.scrollTop = container.scrollHeight;
-    }
+  if (wasAtBottom) {
+    container.scrollTop = container.scrollHeight;
+  }
+}
+
     const chatForm = document.getElementById("chatForm");
 
 if (chatForm) {
