@@ -1528,6 +1528,23 @@ item.onclick = () => openChat(user);
 }
     let activeConversationId = null;
 
+    let chatRefreshTimer = null;
+
+function startChatRefresh() {
+  clearInterval(chatRefreshTimer);
+
+  chatRefreshTimer = setInterval(() => {
+    if (activeConversationId) {
+      loadChatMessages();
+    }
+  }, 2000);
+}
+
+function stopChatRefresh() {
+  clearInterval(chatRefreshTimer);
+  chatRefreshTimer = null;
+}
+
     async function loadChatList() {
   const container = document.getElementById("chatList");
   if (!container) return;
