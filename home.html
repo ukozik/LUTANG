@@ -886,6 +886,24 @@ nav {
 
   <button type="button" onclick="startMemoryGame()">🔄 New Game</button>
 </section>
+  
+<!-- SNAKE GAME -->
+<section id="snakeGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>🐍 SNAKE GAME</h2>
+  <p>Kainin ang pagkain at iwasan ang sarili mong katawan!</p>
+
+  <div class="tic-scoreboard">
+    <div>Score <strong id="snakeScore">0</strong></div>
+    <div>Best <strong id="snakeBest">0</strong></div>
+    <div>Status <strong id="snakeStatus">Ready</strong></div>
+  </div>
+
+  <canvas id="snakeCanvas" width="300" height="300"></canvas>
+
+  <button type="button" onclick="startSnakeGame()">▶ Start Game</button>
+</section>
 
 </main>
 
