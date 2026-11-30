@@ -2251,7 +2251,110 @@ function ticRestart() {
 
   document.getElementById("ticStatus").textContent = "Your turn! Choose a box.";
   updateTicBoard();
+  
+// ===== LUTANG ARCADE: MEMORY MATCH =====
+
+let memoryCards = [];
+let memoryFirst = null;
+let memorySecond = null;
+let memoryLocked = false;
+let memoryMoves = 0;
+let memoryPairs = 0;
+let memoryBest = 0;
+
+function startMemoryGame() {
+  const symbols = ["🍎", "🍌", "🍇", "🍒", "🍉", "🥝"];
+  memoryCards = [...symbols, ...symbols]
+    .sort(() => Math.random() - 0.5);
+
+  memoryFirst = null;
+  memorySecond = null;
+  memoryLocked = false;
+  memoryMoves = 0;
+  memoryPairs = 0;
+
+  document.getElementById("memoryMoves").textContent = "0";
+  document.getElementById("memoryPairs").textContent = "0";
+  document.getElementById("memoryBest").textContent =
+    memoryBest || "-";
+  document.getElementById("memoryStatus").textContent =
+    "Pili ka ng dalawang cards!";
+
+  const board = document.getElementById("memoryBoard");
+  board.innerHTML = "";
+
+  memoryCards.forEach((symbol, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "memory-card";
+    card.textContent = "?";
+    card.dataset.index = index;
+    card.onclick = () => flipMemoryCard(index, card);
+    board.appendChild(card);
+  });
 }
+
+function flipMemoryCard(index, card) {
+  if (memoryLocked || card.classList.contains("matched") ||
+      card === memoryFirst) return;
+
+  card.textContent = memoryCards[index];
+  card.classList.add("flipped");
+
+  if (!memoryFirst) {
+    memoryFirst = card;
+    return;
+  }
+
+  memorySecond = card;
+  memoryMoves++;
+
+  document.getElementById("memoryMoves").textContent = memoryMoves;
+
+  const firstIndex = Number(memoryFirst.dataset.index);
+  const secondIndex = Number(memorySecond.dataset.index);
+
+  if (memoryCards[firstIndex] === memoryCards[secondIndex]) {
+    memoryFirst.classList.add("matched");
+    memorySecond.classList.add("matched");
+
+    memoryPairs++;
+    document.getElementById("memoryPairs").textContent = memoryPairs;
+
+    memoryFirst = null;
+    memorySecond = null;
+
+    if (memoryPairs === 6) {
+      if (!memoryBest || memoryMoves < memoryBest) {
+        memoryBest = memoryMoves;
+      }
+
+      document.getElementById("memoryBest").textContent = memoryBest;
+      document.getElementById("memoryStatus").textContent =
+        "🎉 Panalo! Natagpuan mo lahat ng pairs!";
+    }
+  } else {
+    memoryLocked = true;
+
+    document.getElementById("memoryStatus").textContent =
+      "Hindi match. Subukan ulit!";
+
+    setTimeout(() => {
+      memoryFirst.textContent = "?";
+      memorySecond.textContent = "?";
+      memoryFirst.classList.remove("flipped");
+      memorySecond.classList.remove("flipped");
+
+      memoryFirst = null;
+      memorySecond = null;
+      memoryLocked = false;
+
+      document.getElementById("memoryStatus").textContent =
+        "Pili ka ng dalawang cards!";
+    }, 900);
+  }
+    }
+      
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
