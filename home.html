@@ -1528,6 +1528,68 @@ item.onclick = () => openChat(user);
 }
     let activeConversationId = null;
 
+    async function loadChatList() {
+  const container = document.getElementById("chatList");
+  if (!container) return;
+
+  container.textContent = "Loading conversations...";
+
+  const { data, error } = await db.rpc("get_my_conversations");
+
+  if (error) {
+    container.textContent = "Chat list error: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Wala ka pang conversations.";
+    return;
+  }
+
+  data.forEach(chat => {
+    const item = document.createElement("div");
+    item.className = "user-result";
+    item.style.cursor = "pointer";
+
+    const avatar = document.createElement("img");
+    avatar.src = chat.avatar_url || "https://placehold.co/50x50";
+    avatar.alt = "Profile";
+    avatar.style.width = "45px";
+    avatar.style.height = "45px";
+    avatar.style.borderRadius = "50%";
+    avatar.style.objectFit = "cover";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = chat.full_name || "LUTANG User";
+
+    const username = document.createElement("p");
+    username.textContent = "@" + (chat.username || "user");
+
+    const lastMessage = document.createElement("p");
+    lastMessage.textContent = chat.last_message || "Start a conversation";
+
+    info.appendChild(name);
+    info.appendChild(username);
+    info.appendChild(lastMessage);
+
+    item.appendChild(avatar);
+    item.appendChild(info);
+
+    item.onclick = () => openChat({
+      user_id: chat.other_user_id,
+      username: chat.username,
+      full_name: chat.full_name,
+      avatar_url: chat.avatar_url
+    });
+
+    container.appendChild(item);
+  });
+}
+
 async function openChat(user) {
   const chatName = document.getElementById("chatName");
   const chatUsername = document.getElementById("chatUsername");
