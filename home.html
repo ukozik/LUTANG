@@ -2153,21 +2153,29 @@ const ticWinningLines = [
   [0, 4, 8], [2, 4, 6]
 ];
 
-function openGame(game) {
-  if (game !== "tictactoe") {
-    alert("Coming soon pa ang game na ito!");
-    return;
-  }
 
+function openGame(game) {
   document.querySelector("#activity .arcade-games").style.display = "none";
-  document.getElementById("tictactoeGame").style.display = "block";
-  ticRestart();
+
+  document.getElementById("tictactoeGame").style.display =
+    game === "tictactoe" ? "block" : "none";
+
+  document.getElementById("memoryGame").style.display =
+    game === "memory" ? "block" : "none";
+
+  if (game === "tictactoe") {
+    ticRestart();
+  } else if (game === "memory") {
+    startMemoryGame();
+  }
 }
 
 function closeGame() {
   document.getElementById("tictactoeGame").style.display = "none";
+  document.getElementById("memoryGame").style.display = "none";
   document.querySelector("#activity .arcade-games").style.display = "grid";
 }
+
 
 function updateTicBoard() {
   const cells = document.querySelectorAll("#ticBoard button");
