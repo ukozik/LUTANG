@@ -1523,6 +1523,32 @@ item.onclick = () => openChat(user);
     results.appendChild(item);
   });
 }
+    let activeConversationId = null;
+
+async function openChat(user) {
+  const chatName = document.getElementById("chatName");
+  const chatUsername = document.getElementById("chatUsername");
+  const chatAvatar = document.getElementById("chatAvatar");
+  const chatMessages = document.getElementById("chatMessages");
+
+  chatName.textContent = user.full_name || "LUTANG User";
+  chatUsername.textContent = "@" + user.username;
+  chatAvatar.src = user.avatar_url || "https://placehold.co/50x50";
+  chatMessages.innerHTML = "<p>Opening private chat...</p>";
+
+  const { data, error } = await db.rpc("start_conversation", {
+    p_other_user: user.user_id
+  });
+
+  if (error) {
+    chatMessages.textContent = "Chat error: " + error.message;
+    return;
+  }
+
+  activeConversationId = data;
+
+  showTab("chatWindow", null);
+    }
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
