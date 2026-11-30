@@ -1601,6 +1601,39 @@ async function openChat(user) {
 
   container.scrollTop = container.scrollHeight;
     }
+    const chatForm = document.getElementById("chatForm");
+
+if (chatForm) {
+  chatForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("chatMessageInput");
+    const body = input.value.trim();
+
+    if (!body || !activeConversationId) return;
+
+    const { data: userData, error: userError } = await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      alert("Mag-login muna.");
+      return;
+    }
+
+    const { error } = await db.from("messages").insert({
+      conversation_id: activeConversationId,
+      sender_id: userData.user.id,
+      body: body
+    });
+
+    if (error) {
+      alert("Hindi naipadala: " + error.message);
+      return;
+    }
+
+    input.value = "";
+    await loadChatMessages();
+  });
+    }
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
