@@ -694,37 +694,44 @@ nav {
 
   <script>
     function showTab(tabId, button) {
-      document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-      });
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-      document.getElementById(tabId).classList.add("active");
+  document.getElementById(tabId).classList.add("active");
 
-      document.querySelectorAll("nav button").forEach(navButton => {
-        navButton.classList.remove("active");
-      });
+  document.querySelectorAll("nav button").forEach(navButton => {
+    navButton.classList.remove("active");
+  });
 
-     if (button) {
-  button.classList.add("active");
-}
+  if (button) {
+    button.classList.add("active");
+  }
 
-if (tabId === "create") {
-  startCamera();
-} else {
-  stopCamera();
-}
+  if (tabId === "create") {
+    startCamera();
+  } else {
+    stopCamera();
+  }
 
-if (tabId === "favorites") {
-  loadFavorites();
-}
+  if (tabId === "favorites") {
+    loadFavorites();
+  }
 
-if (tabId === "profile") {
-  loadProfile();
-  loadMyVideos();
-}
-    }
-    if (tabId === "messages") {
-  loadChatList();
+  if (tabId === "profile") {
+    loadProfile();
+    loadMyVideos();
+  }
+
+  if (tabId === "messages") {
+    loadChatList();
+  }
+
+  if (tabId === "chatWindow") {
+    startChatRefresh();
+  } else {
+    stopChatRefresh();
+  }
 }
     let cameraStream = null;
 let currentCamera = "environment";
