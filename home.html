@@ -2086,6 +2086,153 @@ if (chatForm) {
     await loadChatMessages();
   });
     }
+    
+// ===== LUTANG ARCADE: TIC TAC TOE =====
+
+let ticBoard = ["", "", "", "", "", "", "", "", ""];
+let ticGameOver = false;
+let ticWins = 0;
+let ticDraws = 0;
+let ticLosses = 0;
+
+const ticWinningLines = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+function openGame(game) {
+  if (game !== "tictactoe") {
+    alert("Coming soon pa ang game na ito!");
+    return;
+  }
+
+  document.querySelector("#activity .arcade-games").style.display = "none";
+  document.getElementById("tictactoeGame").style.display = "block";
+  ticRestart();
+}
+
+function closeGame() {
+  document.getElementById("tictactoeGame").style.display = "none";
+  document.querySelector("#activity .arcade-games").style.display = "grid";
+}
+
+function updateTicBoard() {
+  const cells = document.querySelectorAll("#ticBoard button");
+
+  cells.forEach((cell, index) => {
+    cell.textContent = ticBoard[index];
+    cell.disabled = ticGameOver || ticBoard[index] !== "";
+  });
+
+  document.getElementById("ticWins").textContent = ticWins;
+  document.getElementById("ticDraws").textContent = ticDraws;
+  document.getElementById("ticLosses").textContent = ticLosses;
+}
+
+function ticWinner(player) {
+  return ticWinningLines.some(line =>
+    line.every(index => ticBoard[index] === player)
+  );
+}
+
+function finishTicGame(result) {
+  ticGameOver = true;
+
+  if (result === "X") {
+    ticWins++;
+    document.getElementById("ticStatus").textContent = "🎉 You win!";
+  } else if (result === "O") {
+    ticLosses++;
+    document.getElementById("ticStatus").textContent = "🤖 Computer wins!";
+  } else {
+    ticDraws++;
+    document.getElementById("ticStatus").textContent = "🤝 It's a draw!";
+  }
+
+  updateTicBoard();
+}
+
+function ticMove(index) {
+  if (ticGameOver || ticBoard[index] !== "") return;
+
+  ticBoard[index] = "X";
+  updateTicBoard();
+
+  if (ticWinner("X")) {
+    finishTicGame("X");
+    return;
+  }
+
+  if (ticBoard.every(cell => cell !== "")) {
+    finishTicGame("draw");
+    return;
+  }
+
+  document.getElementById("ticStatus").textContent = "Computer's turn...";
+  setTimeout(ticComputerMove, 400);
+}
+
+function ticFindWinningMove(player) {
+  for (let i = 0; i < 9; i++) {
+    if (ticBoard[i] !== "") continue;
+
+    ticBoard[i] = player;
+    const wins = ticWinner(player);
+    ticBoard[i] = "";
+
+    if (wins) return i;
+  }
+
+  return null;
+}
+
+function ticComputerMove() {
+  if (ticGameOver) return;
+
+  let move = ticFindWinningMove("O");
+
+  if (move === null) move = ticFindWinningMove("X");
+  if (move === null && ticBoard[4] === "") move = 4;
+
+  if (move === null) {
+    const corners = [0, 2, 6, 8].filter(i => ticBoard[i] === "");
+    if (corners.length) {
+      move = corners[Math.floor(Math.random() * corners.length)];
+    }
+  }
+
+  if (move === null) {
+    const available = ticBoard
+      .map((cell, index) => cell === "" ? index : null)
+      .filter(index => index !== null);
+
+    if (available.length) {
+      move = available[Math.floor(Math.random() * available.length)];
+    }
+  }
+
+  if (move === null) return;
+
+  ticBoard[move] = "O";
+  updateTicBoard();
+
+  if (ticWinner("O")) {
+    finishTicGame("O");
+  } else if (ticBoard.every(cell => cell !== "")) {
+    finishTicGame("draw");
+  } else {
+    document.getElementById("ticStatus").textContent = "Your turn! Choose a box.";
+  }
+}
+
+function ticRestart() {
+  ticBoard = ["", "", "", "", "", "", "", "", ""];
+  ticGameOver = false;
+
+  document.getElementById("ticStatus").textContent = "Your turn! Choose a box.";
+  updateTicBoard();
+}
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
