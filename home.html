@@ -2666,6 +2666,88 @@ document.addEventListener("keydown", function(event) {
   }
 });
       
+let puzzleNumbers = [];
+let puzzleMoves = 0;
+let puzzleSeconds = 0;
+let puzzleTimer = null;
+
+function startNumberPuzzle() {
+  clearInterval(puzzleTimer);
+
+  puzzleNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
+  puzzleMoves = 0;
+  puzzleSeconds = 0;
+
+  // Shuffle using valid moves so the puzzle stays solvable.
+  for (let i = 0; i < 150; i++) {
+    const empty = puzzleNumbers.indexOf(0);
+    const neighbors = [
+      empty - 4, empty + 4,
+      ...(empty % 4 !== 0 ? [empty - 1] : []),
+      ...(empty % 4 !== 3 ? [empty + 1] : [])
+    ].filter(index => index >= 0 && index < 16);
+
+    const choice = neighbors[Math.floor(Math.random() * neighbors.length)];
+    [puzzleNumbers[empty], puzzleNumbers[choice]] =
+      [puzzleNumbers[choice], puzzleNumbers[empty]];
+  }
+
+  document.getElementById("puzzleMoves").textContent = "0";
+  document.getElementById("puzzleTime").textContent = "0";
+  document.getElementById("puzzleStatus").textContent = "Playing";
+
+  drawNumberPuzzle();
+
+  puzzleTimer = setInterval(() => {
+    puzzleSeconds++;
+    document.getElementById("puzzleTime").textContent = puzzleSeconds;
+  }, 1000);
+}
+
+function drawNumberPuzzle() {
+  const board = document.getElementById("puzzleBoard");
+  board.innerHTML = "";
+
+  puzzleNumbers.forEach((number, index) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = number === 0 ? "puzzle-tile empty" : "puzzle-tile";
+    tile.textContent = number === 0 ? "" : number;
+
+    if (number !== 0) {
+      tile.onclick = () => movePuzzleTile(index);
+    } else {
+      tile.disabled = true;
+    }
+
+    board.appendChild(tile);
+  });
+}
+
+function movePuzzleTile(index) {
+  const empty = puzzleNumbers.indexOf(0);
+  const sameRow = Math.floor(index / 4) === Math.floor(empty / 4);
+  const sameColumn = index % 4 === empty % 4;
+
+  if (
+    (sameRow && Math.abs(index - empty) === 1) ||
+    (sameColumn && Math.abs(index - empty) === 4)
+  ) {
+    [puzzleNumbers[index], puzzleNumbers[empty]] =
+      [puzzleNumbers[empty], puzzleNumbers[index]];
+
+    puzzleMoves++;
+    document.getElementById("puzzleMoves").textContent = puzzleMoves;
+
+    drawNumberPuzzle();
+
+    if (puzzleNumbers.every((number, i) => number === (i === 15 ? 0 : i + 1))) {
+      clearInterval(puzzleTimer);
+      document.getElementById("puzzleStatus").textContent = "🎉 Solved!";
+    }
+  }
+    }
+    
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
