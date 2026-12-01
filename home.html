@@ -2348,6 +2348,9 @@ function openGame(game) {
   document.getElementById("puzzleGame").style.display =
     game === "puzzle" ? "block" : "none";
 
+  document.getElementById("breakoutGame").style.display =
+  game === "breakout" ? "block" : "none";
+
   if (game === "tictactoe") {
     ticRestart();
   } else if (game === "memory") {
@@ -2358,6 +2361,9 @@ function openGame(game) {
     drawSnake();
   } else if (game === "puzzle") {
     startNumberPuzzle();
+  } else if (game === "breakout") {
+  startBreakoutGame();
+    }
   }
 }
     
@@ -2366,6 +2372,7 @@ function closeGame() {
   document.getElementById("memoryGame").style.display = "none";
   document.getElementById("snakeGame").style.display = "none";
   document.getElementById("puzzleGame").style.display = "none";
+  document.getElementById("braekoutGame").style.display = "none";
   document.querySelector("#activity .arcade-games").style.display = "grid";
 }
 
