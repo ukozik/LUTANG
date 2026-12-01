@@ -1004,6 +1004,29 @@ nav {
   <button type="button" onclick="startNumberPuzzle()">🔄 New Game</button>
 </section>
   
+<!-- BREAKOUT GAME -->
+<section id="breakoutGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>🧱 BREAKOUT</h2>
+  <p>Basagin lahat ng blocks at huwag hayaang mahulog ang bola!</p>
+
+  <div class="tic-scoreboard">
+    <div>Score <strong id="breakoutScore">0</strong></div>
+    <div>Lives <strong id="breakoutLives">3</strong></div>
+    <div>Status <strong id="breakoutStatus">Ready</strong></div>
+  </div>
+
+  <canvas id="breakoutCanvas" width="320" height="420"></canvas>
+
+  <div class="breakout-controls">
+    <button type="button" onpointerdown="moveBreakoutPaddle('left')" onpointerup="stopBreakoutPaddle()" onpointerleave="stopBreakoutPaddle()">⬅️</button>
+    <button type="button" onpointerdown="moveBreakoutPaddle('right')" onpointerup="stopBreakoutPaddle()" onpointerleave="stopBreakoutPaddle()">➡️</button>
+  </div>
+
+  <button type="button" onclick="startBreakoutGame()">▶ Start Game</button>
+</section>
+  
 </main>
 
   <!-- MORE -->
