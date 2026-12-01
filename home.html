@@ -2186,6 +2186,7 @@ const ticWinningLines = [
 ];
 
 
+
 function openGame(game) {
   document.querySelector("#activity .arcade-games").style.display = "none";
 
@@ -2195,16 +2196,24 @@ function openGame(game) {
   document.getElementById("memoryGame").style.display =
     game === "memory" ? "block" : "none";
 
+  document.getElementById("snakeGame").style.display =
+    game === "snake" ? "block" : "none";
+
   if (game === "tictactoe") {
     ticRestart();
   } else if (game === "memory") {
     startMemoryGame();
+  } else if (game === "snake") {
+    document.getElementById("snakeStatus").textContent = "Ready";
+    document.getElementById("snakeBest").textContent = snakeBestScore || "0";
+    drawSnake();
   }
 }
 
 function closeGame() {
   document.getElementById("tictactoeGame").style.display = "none";
   document.getElementById("memoryGame").style.display = "none";
+  document.getElementById("snakeGame").style.display = "none";
   document.querySelector("#activity .arcade-games").style.display = "grid";
 }
 
