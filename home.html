@@ -914,6 +914,16 @@ nav {
   </div>
 
   <canvas id="snakeCanvas" width="300" height="300"></canvas>
+  
+<div class="snake-controls">
+  <button type="button" onclick="changeSnakeDirection('up')">⬆️</button>
+  <div>
+    <button type="button" onclick="changeSnakeDirection('left')">⬅️</button>
+    <button type="button" onclick="changeSnakeDirection('down')">⬇️</button>
+    <button type="button" onclick="changeSnakeDirection('right')">➡️</button>
+  </div>
+</div>
+  
 
   <button type="button" onclick="startSnakeGame()">▶ Start Game</button>
 </section>
