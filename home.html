@@ -2286,7 +2286,7 @@ function openGame(game) {
     game === "snake" ? "block" : "none";
 
   document.getElementById("puzzleGame").style.display =
-  game === "puzzle" ? "block" : "none";
+    game === "puzzle" ? "block" : "none";
 
   if (game === "tictactoe") {
     ticRestart();
@@ -2296,10 +2296,10 @@ function openGame(game) {
     document.getElementById("snakeStatus").textContent = "Ready";
     document.getElementById("snakeBest").textContent = snakeBestScore || "0";
     drawSnake();
-    else if (game === "puzzle") {
-  startNumberPuzzle();
-    }
+  } else if (game === "puzzle") {
+    startNumberPuzzle();
   }
+}
 }
 
 function closeGame() {
