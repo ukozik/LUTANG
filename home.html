@@ -766,6 +766,33 @@ nav {
 .snake-controls button:active {
   background: #176b35;
     }
+    
+/* NUMBER PUZZLE */
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  margin: 20px auto;
+}
+
+.puzzle-tile {
+  aspect-ratio: 1;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  background: #176b35;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.puzzle-tile.empty {
+  background: #080808;
+  border: 1px dashed #555;
+  cursor: default;
+  }
   </style>
 </head>
 
@@ -959,6 +986,24 @@ nav {
   <button type="button" onclick="startSnakeGame()">▶ Start Game</button>
 </section>
 
+<!-- NUMBER PUZZLE GAME -->
+<section id="puzzleGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>🧩 NUMBER PUZZLE</h2>
+  <p>Ayusin ang numbers mula 1 hanggang 15!</p>
+
+  <div class="tic-scoreboard">
+    <div>Moves <strong id="puzzleMoves">0</strong></div>
+    <div>Time <strong id="puzzleTime">0</strong></div>
+    <div>Status <strong id="puzzleStatus">Ready</strong></div>
+  </div>
+
+  <div id="puzzleBoard" class="puzzle-board"></div>
+
+  <button type="button" onclick="startNumberPuzzle()">🔄 New Game</button>
+</section>
+  
 </main>
 
   <!-- MORE -->
