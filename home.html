@@ -2870,6 +2870,7 @@ function startBreakoutGame() {
   updateBreakoutInfo();
   document.getElementById("breakoutStatus").textContent = "Playing";
   drawBreakout();
+  breakoutAnimation = requestAnimationFrame(breakoutLoop);
 }
 
 function updateBreakoutInfo() {
