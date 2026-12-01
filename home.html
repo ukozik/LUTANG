@@ -2814,6 +2814,172 @@ function movePuzzleTile(index) {
   }
     }
     
+let breakoutCanvas;
+let breakoutCtx;
+let breakoutBall;
+let breakoutPaddle;
+let breakoutBlocks = [];
+let breakoutScore = 0;
+let breakoutLives = 3;
+let breakoutRunning = false;
+let breakoutAnimation = null;
+let breakoutPaddleDirection = 0;
+
+function startBreakoutGame() {
+  breakoutCanvas = document.getElementById("breakoutCanvas");
+  breakoutCtx = breakoutCanvas.getContext("2d");
+
+  cancelAnimationFrame(breakoutAnimation);
+
+  breakoutScore = 0;
+  breakoutLives = 3;
+  breakoutRunning = true;
+
+  breakoutPaddle = { x: 125, y: 390, width: 70, height: 10 };
+  breakoutBall = { x: 160, y: 370, dx: 3, dy: -3, radius: 7 };
+
+  breakoutBlocks = [];
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 7; col++) {
+      breakoutBlocks.push({
+        x: 8 + col * 44,
+        y: 35 + row * 25,
+        width: 38,
+        height: 16,
+        alive: true
+      });
+    }
+  }
+
+  updateBreakoutInfo();
+  document.getElementById("breakoutStatus").textContent = "Playing";
+  drawBreakout();
+}
+
+function updateBreakoutInfo() {
+  document.getElementById("breakoutScore").textContent = breakoutScore;
+  document.getElementById("breakoutLives").textContent = breakoutLives;
+}
+
+function drawBreakout() {
+  if (!breakoutCtx) return;
+
+  const ctx = breakoutCtx;
+  ctx.clearRect(0, 0, 320, 420);
+
+  breakoutBlocks.forEach(block => {
+    if (!block.alive) return;
+    ctx.fillStyle = "#22c55e";
+    ctx.fillRect(block.x, block.y, block.width, block.height);
+  });
+
+  ctx.fillStyle = "#ffd700";
+  ctx.fillRect(
+    breakoutPaddle.x,
+    breakoutPaddle.y,
+    breakoutPaddle.width,
+    breakoutPaddle.height
+  );
+
+  ctx.beginPath();
+  ctx.arc(
+    breakoutBall.x,
+    breakoutBall.y,
+    breakoutBall.radius,
+    0,
+    Math.PI * 2
+  );
+  ctx.fillStyle = "#ff3333";
+  ctx.fill();
+}
+
+function breakoutGameOver(message) {
+  breakoutRunning = false;
+  cancelAnimationFrame(breakoutAnimation);
+  document.getElementById("breakoutStatus").textContent = message;
+}
+
+function moveBreakoutPaddle(direction) {
+  breakoutPaddleDirection = direction === "left" ? -1 : 1;
+}
+
+function stopBreakoutPaddle() {
+  breakoutPaddleDirection = 0;
+}
+
+function breakoutLoop() {
+  if (!breakoutRunning) return;
+
+  breakoutPaddle.x += breakoutPaddleDirection * 6;
+  breakoutPaddle.x = Math.max(
+    0,
+    Math.min(320 - breakoutPaddle.width, breakoutPaddle.x)
+  );
+
+  breakoutBall.x += breakoutBall.dx;
+  breakoutBall.y += breakoutBall.dy;
+
+  if (
+    breakoutBall.x - breakoutBall.radius <= 0 ||
+    breakoutBall.x + breakoutBall.radius >= 320
+  ) {
+    breakoutBall.dx *= -1;
+  }
+
+  if (breakoutBall.y - breakoutBall.radius <= 0) {
+    breakoutBall.dy *= -1;
+  }
+
+  if (
+    breakoutBall.dy > 0 &&
+    breakoutBall.y + breakoutBall.radius >= breakoutPaddle.y &&
+    breakoutBall.x >= breakoutPaddle.x &&
+    breakoutBall.x <= breakoutPaddle.x + breakoutPaddle.width
+  ) {
+    breakoutBall.dy = -Math.abs(breakoutBall.dy);
+  }
+
+  breakoutBlocks.forEach(block => {
+    if (
+      block.alive &&
+      breakoutBall.x + breakoutBall.radius >= block.x &&
+      breakoutBall.x - breakoutBall.radius <= block.x + block.width &&
+      breakoutBall.y + breakoutBall.radius >= block.y &&
+      breakoutBall.y - breakoutBall.radius <= block.y + block.height
+    ) {
+      block.alive = false;
+      breakoutBall.dy *= -1;
+      breakoutScore += 10;
+      updateBreakoutInfo();
+    }
+  });
+
+  if (breakoutBlocks.every(block => !block.alive)) {
+    drawBreakout();
+    breakoutGameOver("🎉 You Win!");
+    return;
+  }
+
+  if (breakoutBall.y > 420) {
+    breakoutLives--;
+    updateBreakoutInfo();
+
+    if (breakoutLives <= 0) {
+      drawBreakout();
+      breakoutGameOver("Game Over");
+      return;
+    }
+
+    breakoutBall.x = 160;
+    breakoutBall.y = 370;
+    breakoutBall.dx = 3;
+    breakoutBall.dy = -3;
+  }
+
+  drawBreakout();
+  breakoutAnimation = requestAnimationFrame(breakoutLoop);
+    }
+    
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
