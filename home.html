@@ -735,6 +735,37 @@ nav {
   border-radius: 12px;
   touch-action: none;
 }
+    
+/* SNAKE TOUCH CONTROLLER */
+.snake-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 15px auto 20px;
+}
+
+.snake-controls div {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.snake-controls button {
+  width: 58px;
+  height: 52px;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  background: #292929;
+  color: #ffd700;
+  font-size: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.snake-controls button:active {
+  background: #176b35;
+    }
   </style>
 </head>
 
