@@ -2285,6 +2285,9 @@ function openGame(game) {
   document.getElementById("snakeGame").style.display =
     game === "snake" ? "block" : "none";
 
+  document.getElementById("puzzleGame").style.display =
+  game === "puzzle" ? "block" : "none";
+
   if (game === "tictactoe") {
     ticRestart();
   } else if (game === "memory") {
@@ -2293,6 +2296,9 @@ function openGame(game) {
     document.getElementById("snakeStatus").textContent = "Ready";
     document.getElementById("snakeBest").textContent = snakeBestScore || "0";
     drawSnake();
+    else if (game === "puzzle") {
+  startNumberPuzzle();
+    }
   }
 }
 
@@ -2300,6 +2306,7 @@ function closeGame() {
   document.getElementById("tictactoeGame").style.display = "none";
   document.getElementById("memoryGame").style.display = "none";
   document.getElementById("snakeGame").style.display = "none";
+  document.getElementById("puzzleGame").style.display = "none";
   document.querySelector("#activity .arcade-games").style.display = "grid";
 }
 
