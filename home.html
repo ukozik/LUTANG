@@ -2427,6 +2427,148 @@ function flipMemoryCard(index, card) {
         "Pili ka ng dalawang cards!";
     }, 900);
   }
+  
+let snake = [];
+let snakeFood = { x: 10, y: 10 };
+let snakeDirection = { x: 1, y: 0 };
+let snakeNextDirection = { x: 1, y: 0 };
+let snakeTimer = null;
+let snakeRunning = false;
+let snakePoints = 0;
+let snakeBestScore = 0;
+
+function startSnakeGame() {
+  clearInterval(snakeTimer);
+
+  snake = [
+    { x: 5, y: 10 },
+    { x: 4, y: 10 },
+    { x: 3, y: 10 }
+  ];
+
+  snakeDirection = { x: 1, y: 0 };
+  snakeNextDirection = { x: 1, y: 0 };
+  snakePoints = 0;
+  snakeRunning = true;
+
+  document.getElementById("snakeScore").textContent = "0";
+  document.getElementById("snakeStatus").textContent = "Playing";
+
+  placeSnakeFood();
+  drawSnake();
+
+  snakeTimer = setInterval(moveSnake, 140);
+}
+
+function placeSnakeFood() {
+  do {
+    snakeFood = {
+      x: Math.floor(Math.random() * 15),
+      y: Math.floor(Math.random() * 15)
+    };
+  } while (snake.some(part =>
+    part.x === snakeFood.x && part.y === snakeFood.y
+  ));
+}
+
+function drawSnake() {
+  const canvas = document.getElementById("snakeCanvas");
+  const ctx = canvas.getContext("2d");
+  const size = 20;
+
+  ctx.fillStyle = "#080808";
+  ctx.fillRect(0, 0, 300, 300);
+
+  ctx.fillStyle = "#ff3333";
+  ctx.fillRect(snakeFood.x * size, snakeFood.y * size, size - 2, size - 2);
+
+  snake.forEach((part, index) => {
+    ctx.fillStyle = index === 0 ? "#ffd700" : "#22c55e";
+    ctx.fillRect(part.x * size, part.y * size, size - 2, size - 2);
+  });
+}
+
+function moveSnake() {
+  if (!snakeRunning) return;
+
+  snakeDirection = snakeNextDirection;
+
+  const head = {
+    x: snake[0].x + snakeDirection.x,
+    y: snake[0].y + snakeDirection.y
+  };
+
+  const ateFood = head.x === snakeFood.x && head.y === snakeFood.y;
+  const bodyToCheck = ateFood ? snake : snake.slice(0, -1);
+
+  if (
+    head.x < 0 || head.x >= 15 ||
+    head.y < 0 || head.y >= 15 ||
+    bodyToCheck.some(part => part.x === head.x && part.y === head.y)
+  ) {
+    endSnakeGame();
+    return;
+  }
+
+  snake.unshift(head);
+
+  if (ateFood) {
+    snakePoints += 10;
+    document.getElementById("snakeScore").textContent = snakePoints;
+    placeSnakeFood();
+  } else {
+    snake.pop();
+  }
+
+  drawSnake();
+}
+
+function endSnakeGame() {
+  snakeRunning = false;
+  clearInterval(snakeTimer);
+
+  if (snakePoints > snakeBestScore) {
+    snakeBestScore = snakePoints;
+  }
+
+  document.getElementById("snakeBest").textContent = snakeBestScore;
+  document.getElementById("snakeStatus").textContent = "Game Over";
+}
+
+function changeSnakeDirection(direction) {
+  if (!snakeRunning) return;
+
+  const directions = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 }
+  };
+
+  const next = directions[direction];
+  if (!next) return;
+
+  if (
+    next.x === -snakeDirection.x &&
+    next.y === -snakeDirection.y
+  ) return;
+
+  snakeNextDirection = next;
+}
+
+document.addEventListener("keydown", function(event) {
+  const keys = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right"
+  };
+
+  if (keys[event.key]) {
+    event.preventDefault();
+    changeSnakeDirection(keys[event.key]);
+  }
+});
 }
       
 loadDiscoverFeed();
