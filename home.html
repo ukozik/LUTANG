@@ -793,6 +793,42 @@ nav {
   border: 1px dashed #555;
   cursor: default;
   }
+    
+/* BREAKOUT GAME */
+#breakoutCanvas {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 20px auto;
+  background: #080808;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  touch-action: none;
+}
+
+.breakout-controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px auto;
+}
+
+.breakout-controls button {
+  width: 75px;
+  height: 55px;
+  border: 1px solid #ffd700;
+  border-radius: 12px;
+  background: #292929;
+  color: #ffd700;
+  font-size: 25px;
+  touch-action: none;
+}
+
+.breakout-controls button:active {
+  background: #176b35;
+    }
+    
   </style>
 </head>
 
@@ -907,6 +943,7 @@ nav {
       <small>Test your logic</small>
     </button>
   </section>
+
   
 <!-- TIC TAC TOE GAME -->
 <section id="tictactoeGame" class="game-area" style="display:none;">
