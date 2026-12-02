@@ -1381,6 +1381,17 @@ document.getElementById("galleryButton").addEventListener("click", () => {
 
   showTab("addDetails", null);
 });
+    document.getElementById("backToCreate").addEventListener("click", () => {
+  const preview = document.getElementById("detailsPreview");
+
+  preview.pause();
+  preview.removeAttribute("src");
+  preview.load();
+
+  document.getElementById("videoFile").value = "";
+
+  showTab("create", document.querySelectorAll("nav button")[2]);
+});
     document.getElementById("closeCamera").addEventListener("click", () => {
   const createPage = document.getElementById("create");
   const preview = document.getElementById("cameraPreview");
