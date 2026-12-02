@@ -864,22 +864,19 @@ nav {
     <p>Loading videos...</p>
   </div>
 </main>
-  <!-- CREATE -->
+
+<!-- CREATE -->
 <main id="create" class="page">
 
-  <!-- Full screen camera -->
   <video id="cameraPreview" autoplay playsinline muted></video>
 
-  <!-- Close -->
   <button id="closeCamera" type="button">✕</button>
 
-  <!-- Right side tools -->
   <div class="camera-tools">
     <button id="switchCamera" type="button">🔄</button>
     <button id="timerButton" type="button">⏱</button>
   </div>
 
-  <!-- Gallery -->
   <button id="galleryButton" type="button">
     🖼️
     <span>Add</span>
@@ -892,13 +889,29 @@ nav {
     hidden
   >
 
-  <!-- Record -->
   <button id="recordButton" type="button">
     <span></span>
   </button>
 
-  <!-- Existing upload controls -->
+</main>
+
+<!-- ADD DETAILS -->
+<main id="addDetails" class="page simple-page">
+
+  <header>
+    <button id="backToCreate" type="button">← Back</button>
+    <h2>Add Details</h2>
+  </header>
+
+  <video
+    id="detailsPreview"
+    controls
+    playsinline
+    style="width:100%; max-height:350px; object-fit:contain; background:#000;"
+  ></video>
+
   <form id="uploadForm">
+
     <textarea
       id="videoCaption"
       placeholder="Write a caption..."
@@ -910,6 +923,7 @@ nav {
     </button>
 
     <p id="uploadStatus"></p>
+
   </form>
 
 </main>
