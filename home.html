@@ -2148,71 +2148,151 @@ async function loadMyVideos() {
     button.disabled = false;
   }
 });
-    async function loadVideoFeed() {
+    
+async function loadVideoFeed() {
   const feed = document.getElementById("videoFeed");
   if (!feed) return;
 
   feed.innerHTML = "<p>Loading videos...</p>";
 
-  const { data: videos, error } = await db
-    .from("videos")
-    .select("id, user_id, video_path, caption, created_at")
-    .order("created_at", { ascending: false });
+  try {
+    const { data: videos, error } = await db
+      .from("videos")
+      .select("id, user_id, video_path, caption, created_at")
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    feed.innerHTML = "<p>Hindi ma-load ang videos: " + error.message + "</p>";
-    return;
+    if (error) throw error;
+
+    if (!videos || videos.length === 0) {
+      feed.innerHTML = "<p>Wala pang uploaded videos.</p>";
+      return;
+    }
+
+    const { data: userData } = await db.auth.getUser();
+    const currentUser = userData?.user || null;
+
+    const { data: likes, error: likesError } = await db
+      .from("video_likes")
+      .select("video_id, user_id")
+      .in("video_id", videos.map(video => video.id));
+
+    if (likesError) throw likesError;
+
+    feed.innerHTML = "";
+
+    for (const video of videos) {
+      const { data, error: urlError } = await db.storage
+        .from("lutang-videos")
+        .createSignedUrl(video.video_path, 3600);
+
+      if (urlError) {
+        console.error("Video URL error:", urlError);
+        continue;
+      }
+
+      const card = document.createElement("section");
+      card.className = "video-card";
+
+      const player = document.createElement("video");
+      player.src = data.signedUrl;
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.style.width = "100%";
+
+      const caption = document.createElement("p");
+      caption.className = "caption";
+      caption.textContent = video.caption || "";
+
+      const videoLikes = likes.filter(
+        like => like.video_id === video.id
+      );
+
+      const liked = currentUser && videoLikes.some(
+        like => like.user_id === currentUser.id
+      );
+
+      const likeButton = document.createElement("button");
+      likeButton.textContent =
+        `${liked ? "❤️" : "🤍"} Like ` +
+        `(${videoLikes.length})`;
+
+      likeButton.disabled = !currentUser;
+
+      likeButton.onclick = async () => {
+        if (!currentUser) return;
+
+        likeButton.disabled = true;
+
+        if (likeButton.dataset.liked === "true") {
+          const { error } = await db
+            .from("video_likes")
+            .delete()
+            .eq("video_id", video.id)
+            .eq("user_id", currentUser.id);
+
+          if (error) {
+            alert("Hindi naalis ang like: " + error.message);
+          } else {
+            likeButton.dataset.liked = "false";
+            const newCount = Math.max(
+              0,
+              Number(likeButton.dataset.count) - 1
+            );
+            likeButton.dataset.count = newCount;
+            likeButton.textContent = `🤍 Like (${newCount})`;
+          }
+        } else {
+          const { error } = await db
+            .from("video_likes")
+            .insert({
+              video_id: video.id,
+              user_id: currentUser.id
+            });
+
+          if (error) {
+            alert("Hindi na-save ang like: " + error.message);
+          } else {
+            likeButton.dataset.liked = "true";
+            const newCount =
+              Number(likeButton.dataset.count) + 1;
+            likeButton.dataset.count = newCount;
+            likeButton.textContent = `❤️ Like (${newCount})`;
+          }
+        }
+
+        likeButton.disabled = false;
+      };
+
+      likeButton.dataset.liked = liked ? "true" : "false";
+      likeButton.dataset.count = videoLikes.length;
+
+      const saveButton = document.createElement("button");
+
+      const favorites = JSON.parse(
+        localStorage.getItem("lutangFavorites") || "[]"
+      );
+
+      saveButton.textContent = favorites.includes(video.id)
+        ? "♥ Saved"
+        : "♡ Save";
+
+      saveButton.onclick = () =>
+        toggleFavorite(video.id, saveButton);
+
+      card.appendChild(player);
+      card.appendChild(caption);
+      card.appendChild(likeButton);
+      card.appendChild(saveButton);
+      feed.appendChild(card);
+    }
+
+  } catch (error) {
+    feed.innerHTML =
+      "<p>Hindi ma-load ang videos: " + error.message + "</p>";
   }
-
-  if (!videos || videos.length === 0) {
-    feed.innerHTML = "<p>Wala pang uploaded videos.</p>";
-    return;
-  }
-
-  feed.innerHTML = "";
-
-for (const video of videos) {
-    const { data, error: urlError } = await db.storage
-  .from("lutang-videos")
-  .createSignedUrl(video.video_path, 3600);
-
-if (urlError) {
-  console.error("Video URL error:", urlError);
-  continue;
 }
 
-    const card = document.createElement("section");
-    card.className = "video-card";
-
-    const player = document.createElement("video");
-    player.src = data.signedUrl;
-    player.controls = true;
-    player.playsInline = true;
-    player.preload = "metadata";
-    player.style.width = "100%";
-
-    const caption = document.createElement("p");
-    caption.className = "caption";
-    caption.textContent = video.caption || "";
-
-const saveButton = document.createElement("button");
-
-const favorites = JSON.parse(
-  localStorage.getItem("lutangFavorites") || "[]"
-);
-
-saveButton.textContent = favorites.includes(video.id)
-  ? "♥ Saved"
-  : "♡ Save";
-
-saveButton.onclick = () => toggleFavorite(video.id, saveButton);
-
-    card.appendChild(player);
-    card.appendChild(caption);
-    card.appendChild(saveButton);
-    feed.appendChild(card);
-  }
-  }
     async function loadFavorites() {
   const container = document.getElementById("favoriteVideos");
   if (!container) return;
