@@ -2018,7 +2018,34 @@ async function loadMyVideos() {
       "<p>Hindi ma-load ang videos: " + error.message + "</p>";
   }
     }
-    
+    async function loadCreatorStats() {
+  const countElement = document.getElementById("totalVideos");
+  if (!countElement) return;
+
+  countElement.textContent = "Loading...";
+
+  try {
+    const { data: userData, error: userError } =
+      await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Mag-login muna.");
+    }
+
+    const { count, error } = await db
+      .from("videos")
+      .select("*", { count: "exact", head: true })
+      .eq("user_id", userData.user.id);
+
+    if (error) throw error;
+
+    countElement.textContent = count ?? 0;
+
+  } catch (error) {
+    countElement.textContent = "Error";
+    console.error("Creator stats error:", error);
+  }
+    }
     function showComments() {
       alert("Comments feature is coming soon!");
     }
