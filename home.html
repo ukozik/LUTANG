@@ -2277,10 +2277,38 @@ if (profilesError) throw profilesError;
       player.preload = "metadata";
       player.style.width = "100%";
 
-      const caption = document.createElement("p");
-      caption.className = "caption";
-      caption.textContent = video.caption || "";
+      const profile = profiles?.find(
+  item => item.id === video.user_id
+);
 
+const uploader = document.createElement("div");
+uploader.className = "video-uploader";
+
+const uploaderInfo = document.createElement("div");
+uploaderInfo.className = "uploader-info";
+
+const avatar = document.createElement("img");
+avatar.className = "uploader-avatar";
+avatar.src = profile?.avatar_url || "https://placehold.co/80x80?text=User";
+avatar.alt = "Uploader profile";
+
+const uploaderName = document.createElement("span");
+uploaderName.className = "uploader-name";
+uploaderName.textContent =
+  profile?.username
+    ? "@" + profile.username
+    : profile?.full_name || "LUTANG User";
+
+uploaderInfo.appendChild(avatar);
+uploaderInfo.appendChild(uploaderName);
+
+const title = document.createElement("p");
+title.className = "video-title";
+title.textContent = video.caption || "";
+
+uploader.appendChild(uploaderInfo);
+uploader.appendChild(title);
+      
       const videoLikes = likes.filter(
         like => like.video_id === video.id
       );
