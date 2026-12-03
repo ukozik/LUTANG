@@ -2249,7 +2249,12 @@ async function loadVideoFeed() {
       .in("video_id", videos.map(video => video.id));
 
     if (likesError) throw likesError;
+const { data: profiles, error: profilesError } = await db
+  .from("profiles")
+  .select("id, full_name, username, avatar_url")
+  .in("id", [...new Set(videos.map(video => video.user_id))]);
 
+if (profilesError) throw profilesError;
     feed.innerHTML = "";
 
     for (const video of videos) {
