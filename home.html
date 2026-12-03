@@ -3109,6 +3109,23 @@ function breakoutLoop() {
   drawBreakout();
   breakoutAnimation = requestAnimationFrame(breakoutLoop);
     }
+    function openAppearance() {
+  showTab("appearance", null);
+}
+
+function setTheme(theme) {
+  document.body.classList.remove("light-theme", "dark-theme");
+  document.body.classList.add(theme + "-theme");
+
+  localStorage.setItem("lutangTheme", theme);
+
+  document.getElementById("themeStatus").textContent =
+    theme === "light" ? "☀️ Light Mode is active!" : "🌙 Dark Mode is active!";
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem("lutangTheme") || "dark";
+document.body.classList.add(savedTheme + "-theme");
     
 loadDiscoverFeed();
 loadVideoFeed();
