@@ -1163,7 +1163,9 @@ body.light-theme #appearance .profile-section {
     🎵 My Favorites
 </button>
     <button class="menu-item">📊 Creator Studio</button>
-    <button class="menu-item">🛡️ Help & Support</button>
+   <button class="menu-item" onclick="showTab('helpSupport', this)">
+  🛡️ Help & Support
+</button>
     <button class="menu-item" onclick="logout()">🚪 Logout</button>
   </main>
   <!-- MY PROFILE -->
@@ -1333,6 +1335,9 @@ body.light-theme #appearance .profile-section {
     <button class="menu-item" type="button"
   onclick="openAppearance()">
   🌙 Appearance
+</button>
+    <button class="menu-item" onclick="logout()">
+  🚪 Logout</button>
 </button>
   </section>
 
