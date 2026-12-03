@@ -1315,6 +1315,34 @@ nav {
 
 </main>
   
+<!-- APPEARANCE -->
+<main id="appearance" class="page simple-page">
+
+  <button type="button" onclick="showTab('settings', null)">
+    ← Back to Settings
+  </button>
+
+  <header>
+    <h2>🌙 Appearance</h2>
+    <p>Choose your preferred theme</p>
+  </header>
+
+  <section class="profile-section">
+    <button class="menu-item" type="button"
+      onclick="setTheme('dark')">
+      🌙 Dark Mode
+    </button>
+
+    <button class="menu-item" type="button"
+      onclick="setTheme('light')">
+      ☀️ Light Mode
+    </button>
+
+    <p id="themeStatus">Choose a theme.</p>
+  </section>
+
+</main>
+  
     <!-- FAVORITES -->
 <main id="favorites" class="page">
   <button type="button" onclick="showTab('more', document.querySelector('#more .menu-item'))">
