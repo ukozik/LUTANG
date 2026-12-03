@@ -1240,6 +1240,9 @@ body.light-theme #appearance .profile-section {
    <button class="menu-item" onclick="showTab('helpSupport', this)">
   🛡️ Help & Support
 </button>
+    <button class="menu-item" onclick="shareLutangApp()">
+  🔗 Share LUTANG App
+    </button>
   </main>
   <!-- MY PROFILE -->
 <main id="profile" class="page">
@@ -3546,7 +3549,27 @@ notificationIds.forEach(id => {
     );
   });
 });
-    
+   async function shareLutangApp() {
+  const appLink = "https://ukozik.github.io/LUTANG/";
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "LUTANG",
+        text: "SCROLL • CHILL • SHARE — Try the LUTANG app!",
+        url: appLink
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        await navigator.clipboard.writeText(appLink);
+        alert("LUTANG link copied!");
+      }
+    }
+  } else {
+    await navigator.clipboard.writeText(appLink);
+    alert("LUTANG link copied!");
+  }
+    } 
     
 loadDiscoverFeed();
 loadVideoFeed();
