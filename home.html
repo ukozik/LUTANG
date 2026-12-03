@@ -3194,6 +3194,36 @@ function setTheme(theme) {
 // Load saved theme
 const savedTheme = localStorage.getItem("lutangTheme") || "dark";
 document.body.classList.add(savedTheme + "-theme");
+
+
+// LUTANG NOTIFICATION SETTINGS
+
+const notificationIds = [
+  "notifyLikes",
+  "notifyComments",
+  "notifyFollowers",
+  "notifyMessages"
+];
+
+// Load saved preferences
+notificationIds.forEach(id => {
+  const checkbox = document.getElementById(id);
+  if (!checkbox) return;
+
+  const saved = localStorage.getItem("lutang_" + id);
+
+  if (saved !== null) {
+    checkbox.checked = saved === "true";
+  }
+
+  checkbox.addEventListener("change", () => {
+    localStorage.setItem(
+      "lutang_" + id,
+      checkbox.checked
+    );
+  });
+});
+    
     
 loadDiscoverFeed();
 loadVideoFeed();
