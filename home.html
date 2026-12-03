@@ -2385,13 +2385,38 @@ uploader.appendChild(title);
       saveButton.onclick = () =>
         toggleFavorite(video.id, saveButton);
 
-      card.appendChild(player);
-      card.appendChild(uploader);
-      card.appendChild(likeButton);
-      card.appendChild(saveButton);
-      feed.appendChild(card);
-    }
+      const actions = document.createElement("div");
+actions.className = "video-actions";
 
+const shareButton = document.createElement("button");
+shareButton.textContent = "↗️";
+shareButton.title = "Share";
+
+shareButton.onclick = async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "LUTANG Video",
+        text: video.caption || "Watch this video on LUTANG",
+        url: window.location.href
+      });
+    } catch (error) {
+      console.log("Share cancelled.");
+    }
+  } else {
+    alert("Hindi supported ang sharing sa browser na ito.");
+  }
+};
+
+actions.appendChild(likeButton);
+actions.appendChild(shareButton);
+actions.appendChild(saveButton);
+
+card.appendChild(player);
+card.appendChild(uploader);
+card.appendChild(actions);
+feed.appendChild(card);
+    }
   } catch (error) {
     feed.innerHTML =
       "<p>Hindi ma-load ang videos: " + error.message + "</p>";
