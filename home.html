@@ -1274,6 +1274,46 @@ nav {
     <button type="submit">Send</button>
   </form>
 </main>
+  
+<!-- SETTINGS -->
+<main id="settings" class="page simple-page">
+
+  <button type="button"
+    onclick="showTab('more', document.querySelector('#more .menu-item'))">
+    ← Back to More
+  </button>
+
+  <header>
+    <h2>⚙️ Settings</h2>
+    <p>Manage your LUTANG experience</p>
+  </header>
+
+  <section class="profile-section">
+    <h3>Account</h3>
+    <button class="menu-item" type="button"
+      onclick="showTab('profile', null)">
+      👤 My Profile
+    </button>
+  </section>
+
+  <section class="profile-section">
+    <h3>Preferences</h3>
+    <button class="menu-item" type="button">
+      🔔 Notifications
+    </button>
+    <button class="menu-item" type="button">
+      🌙 Appearance
+    </button>
+  </section>
+
+  <section class="profile-section">
+    <h3>About</h3>
+    <p>LUTANG — SCROLL • CHILL • SHARE</p>
+    <p>Your World of Short Videos</p>
+  </section>
+
+</main>
+  
     <!-- FAVORITES -->
 <main id="favorites" class="page">
   <button type="button" onclick="showTab('more', document.querySelector('#more .menu-item'))">
