@@ -3587,6 +3587,33 @@ notificationIds.forEach(id => {
       );
   });
 }
+    let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+
+  const installButton = document.getElementById("installLutangBtn");
+  if (installButton) installButton.hidden = false;
+});
+
+async function installLutangApp() {
+  if (!deferredInstallPrompt) {
+    alert("Kung walang Install prompt, buksan ang Chrome menu ⋮ at piliin ang Install app o Add to Home screen.");
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+
+  deferredInstallPrompt = null;
+  document.getElementById("installLutangBtn").hidden = true;
+}
+
+window.addEventListener("appinstalled", () => {
+  const installButton = document.getElementById("installLutangBtn");
+  if (installButton) installButton.hidden = true;
+});
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
