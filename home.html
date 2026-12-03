@@ -1560,7 +1560,9 @@ body.light-theme #appearance .profile-section {
   if (tabId === "favorites") {
     loadFavorites();
   }
-
+  if (tabId === "creatorStudio") {
+    loadCreatorStats();
+  }
   if (tabId === "profile") {
     loadProfile();
     loadMyVideos();
