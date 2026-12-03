@@ -3574,7 +3574,16 @@ notificationIds.forEach(id => {
     alert("LUTANG link copied!");
   }
     } 
-    
+    if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/LUTANG/service-worker.js")
+      .then(() => console.log("LUTANG Service Worker registered!"))
+      .catch(error =>
+        console.error("Service Worker error:", error)
+      );
+  });
+}
 loadDiscoverFeed();
 loadVideoFeed();
   </script>
