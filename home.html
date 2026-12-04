@@ -1092,6 +1092,12 @@ body.light-theme #appearance .profile-section {
     <strong>Breakout</strong>
     <small>Break all the blocks!</small>
   </button>
+
+    <button class="game-card" onclick="openGame('towerdefense')">
+  <span>🏰</span>
+  <strong>Tower Defense</strong>
+  <small>Defend your base from enemy waves!</small>
+    </button>
 </section>
 
   
@@ -2925,6 +2931,7 @@ function closeGame() {
   document.getElementById("snakeGame").style.display = "none";
   document.getElementById("puzzleGame").style.display = "none";
   document.getElementById("breakoutGame").style.display = "none";
+  document.getElementById("towerdefense").style.display ="none";
   document.querySelector("#activity .arcade-games").style.display = "grid";
 }
 
