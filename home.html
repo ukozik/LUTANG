@@ -3652,7 +3652,7 @@ window.addEventListener("appinstalled", () => {
 });
     // ===== LUTANG TOWER DEFENSE: GAME BOARD =====
 const tdCanvas = document.getElementById("towerDefenseCanvas");
-const tdCtx = tdCanvas.getContext("2d");
+const tdCtx = tdCanvas ? tdCanvas.getContext("2d") : null;
 
 const tdPath = [
   {x: 0, y: 2},
@@ -3756,6 +3756,48 @@ function startTowerDefense() {
 
   drawTowerDefenseBoard();
 }
+    // ===== TOWER PLACEMENT =====
+tdCanvas.addEventListener("click", function(event) {
+  const rect = tdCanvas.getBoundingClientRect();
+
+  const scaleX = tdCanvas.width / rect.width;
+  const scaleY = tdCanvas.height / rect.height;
+
+  const x = Math.floor(
+    ((event.clientX - rect.left) * scaleX) / tdTile
+  );
+
+  const y = Math.floor(
+    ((event.clientY - rect.top) * scaleY) / tdTile
+  );
+
+  const onPath = tdPath.some(
+    point => point.x === x && point.y === y
+  );
+
+  const occupied = tdTowers.some(
+    tower => tower.x === x && tower.y === y
+  );
+
+  const coinsDisplay = document.getElementById("tdCoins");
+  const coins = Number(coinsDisplay.textContent);
+
+  if (onPath || occupied) return;
+
+  if (coins < 25) {
+    document.getElementById("tdStatus").textContent =
+      "Kulang ang coins! Need 25 coins.";
+    return;
+  }
+
+  tdTowers.push({ x, y });
+  coinsDisplay.textContent = coins - 25;
+
+  document.getElementById("tdStatus").textContent =
+    "Tower built! -25 coins";
+
+  drawTowerDefenseBoard();
+});
 
 drawTowerDefenseBoard();
 loadDiscoverFeed();
