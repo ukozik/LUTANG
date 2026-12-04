@@ -2898,6 +2898,9 @@ function openGame(game) {
   document.getElementById("breakoutGame").style.display =
   game === "breakout" ? "block" : "none";
 
+  document.getElementById("towerdefenseGame").style.display =
+  game === "towerdefense" ? "block" : "none";
+  
   if (game === "tictactoe") {
     ticRestart();
   } else if (game === "memory") {
@@ -2910,6 +2913,9 @@ function openGame(game) {
     startNumberPuzzle();
   } else if (game === "breakout") {
   startBreakoutGame();
+  } else if (game === "towerdefense") {
+  startTowerDefense();
+  }
   }
 }
     
