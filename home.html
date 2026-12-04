@@ -1213,7 +1213,30 @@ body.light-theme #appearance .profile-section {
 
   <button type="button" onclick="startBreakoutGame()">▶ Start Game</button>
 </section>
-  
+ <!-- TOWER DEFENSE GAME -->
+<section id="towerdefenseGame" class="game-area" style="display:none;">
+  <button type="button" onclick="closeGame()">← Back to Arcade</button>
+
+  <h2>🏰 LUTANG TOWER DEFENSE</h2>
+  <p>Protektahan ang base laban sa mga kalaban!</p>
+
+  <div class="tic-scoreboard">
+    <div>Wave <strong id="tdWave">0</strong></div>
+    <div>Coins <strong id="tdCoins">100</strong></div>
+    <div>Lives <strong id="tdLives">10</strong></div>
+  </div>
+
+  <canvas id="towerDefenseCanvas"
+    width="320" height="420"
+    style="width:100%;max-width:320px;touch-action:manipulation;">
+  </canvas>
+
+  <p id="tdStatus">Ready to defend!</p>
+
+  <button type="button" onclick="startTowerDefense()">
+    ▶ Start Defense
+  </button>
+</section> 
 </main>
 
   <!-- MORE -->
