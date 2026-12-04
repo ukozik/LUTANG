@@ -2267,11 +2267,15 @@ async function loadVideoFeed() {
   feed.innerHTML = "<p>Loading videos...</p>";
 
   try {
-    const { data: videos, error } = await db
-      .from("videos")
-      .select("id, user_id, video_path, caption, created_at")
-      .order("created_at", { ascending: false });
+  
+console.log("LUTANG: Starting video query...");
 
+const { data: videos, error } = await db
+  .from("videos")
+  .select("id, user_id, video_path, caption, created_at")
+  .order("created_at", { ascending: false });
+
+console.log("LUTANG: Video query finished", { videos, error });
     if (error) throw error;
 
     if (!videos || videos.length === 0) {
